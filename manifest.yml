@@ -1,0 +1,132 @@
+modules:
+  jira:issuePanel:
+    - key: clinic-playbook-panel
+      title: Clinic Playbook
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: panel
+      render: native
+      resolver:
+        function: resolver
+  jira:adminPage:
+    - key: clinic-playbook-settings
+      title: Clinic Playbook settings
+      resource: admin
+      render: native
+      resolver:
+        function: resolver
+  rovo:agent:
+    - key: clinic-playbook-agent
+      name: Clinic Playbook
+      description: Finds the right clinic procedure for a request, flags patient
+        safety risk and privacy issues, and drafts playbook updates when a
+        problem keeps coming back.
+      prompt: resource:agent-prompt;prompts/clinic-playbook.txt
+      conversationStarters:
+        - The autoclave at Bacolod stopped mid-cycle. What do we do?
+        - Triage the ticket I have open
+        - Is this problem repeating across our branches?
+        - Draft a playbook update from the ticket I have open
+      actions:
+        - find-playbook
+        - triage-request
+        - check-recurrence
+        - draft-playbook-update
+  action:
+    - key: find-playbook
+      name: Find playbook
+      function: find-playbook-fn
+      actionVerb: GET
+      description: Finds the clinic playbook that best matches a described facilities,
+        equipment or front desk problem and returns its steps, who to call, the
+        safety level and the Confluence link. Never pass patient details.
+      inputs:
+        problem:
+          title: Problem description
+          type: string
+          required: true
+          description: A short description of the problem, for example "autoclave stopped
+            mid-cycle". Leave out patient names, phone numbers and record
+            numbers.
+    - key: triage-request
+      name: Triage request
+      function: triage-request-fn
+      actionVerb: GET
+      description: Reviews a Jira ticket and returns its safety level, the matching
+        playbook with steps, any patient identifiers found in the ticket text
+        (masked), and how often the same problem has been raised recently.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The key of the ticket to review, for example CLINIC-12.
+    - key: check-recurrence
+      name: Check recurrence
+      function: check-recurrence-fn
+      actionVerb: GET
+      description: Counts how many tickets linked to the same playbook were raised in
+        the recent window and in which branches. Provide a ticket key or a
+        playbook title.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: The key of a ticket, for example CLINIC-12. Optional if a playbook
+            title is given.
+        playbookTitle:
+          title: Playbook title
+          type: string
+          required: false
+          description: The title, or part of the title, of a playbook. Optional if a
+            ticket key is given.
+    - key: draft-playbook-update
+      name: Draft playbook update
+      function: draft-update-fn
+      actionVerb: CREATE
+      description: Creates a draft Confluence page proposing an update to the playbook
+        linked to a ticket, using the related tickets as evidence. The draft is
+        for the clinic lead to review and does not change the live playbook.
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: true
+          description: The key of a ticket that matches the playbook to update, for
+            example CLINIC-12.
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+    - key: find-playbook-fn
+      handler: actions/find-playbook.findPlaybook
+    - key: triage-request-fn
+      handler: actions/triage-request.triageRequest
+    - key: check-recurrence-fn
+      handler: actions/check-recurrence.checkRecurrence
+    - key: draft-update-fn
+      handler: actions/draft-playbook-update.draftUpdate
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: admin
+    path: src/frontend/admin.jsx
+  - key: agent-prompt
+    path: resource/agent
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+    - write:confluence-content
+    - read:confluence-space.summary
+    - search:confluence
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+    - read:label:confluence
+    - write:label:confluence
+    - storage:app
+app:
+  id: ari:cloud:ecosystem::app/25d2e864-b019-4f88-bfea-ed8ffbd3aa94
+  runtime:
+    name: nodejs22.x

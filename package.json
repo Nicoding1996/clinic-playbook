@@ -1,0 +1,19 @@
+{
+  "name": "clinic-playbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Links clinic requests in Jira to the clinic's own Confluence playbooks.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.2.0"
+  }
+}
+
