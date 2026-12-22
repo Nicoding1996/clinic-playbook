@@ -8,7 +8,7 @@ Built for Codegeist 2026, category Specialized Industries (healthcare), with a R
 
 **Issue panel (Jira and Jira Service Management).** Open any ticket and choose Clinic Playbook.
 
-- Finds the best playbook: a Confluence CQL search for pages labelled `clinic-playbook` in the configured space, then a local ranking on title words and the Triggers section, with a small synonym list (sterilizer and autoclave, fridge and refrigerator, sphygmomanometer and blood pressure, outage, brownout and blackout). It shows the match score, the words that matched and up to two alternatives.
+- Finds the best playbook: it reads the pages labelled `clinic-playbook` in the configured space (Confluence REST v2), then ranks them locally on title words and the Triggers section, with a small synonym list (sterilizer and autoclave, fridge and refrigerator, sphygmomanometer and blood pressure, outage, brownout and blackout). It shows the match score, the words that matched and up to two alternatives.
 - Reads the playbook steps (first ordered list under the Steps heading) and the page's `risk-high`, `risk-medium` or `risk-low` label.
 - Sets a safety level, the higher of the playbook risk and keyword rules: Patient safety, Clinical operations or Facilities.
 - Checks the ticket text for patient identifiers (Philippine mobile numbers, dates of birth, `Pt.` or `patient:` followed by a name, MRN and patient ID patterns) and shows a warning with masked samples and a one-line fix.
