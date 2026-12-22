@@ -107,7 +107,9 @@ export async function draftPlaybookUpdate(issueKeyInput, now = new Date()) {
   const { match, recurrence, settings } = analysis;
   const previous = await store.getDraft(match.id);
   if (previous && now.getTime() - new Date(previous.at).getTime() < DAY_MS) {
-    return { ...previous, reused: true };
+    // Reuse a recent draft only while it still exists: the clinic lead may have deleted it.
+    const stillThere = await wiki.findPageByTitle(settings.spaceKey, previous.title).catch(() => null);
+    if (stillThere) return { ...previous, url: stillThere.url || previous.url, reused: true };
   }
 
   const date = now.toISOString().slice(0, 10);
