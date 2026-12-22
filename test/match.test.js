@@ -21,8 +21,8 @@ test('blackout maps to the power outage playbook', () => {
   assert.equal(best.playbook.title, DEMO_PLAYBOOKS[4].title);
 });
 
-test('autorefractor and refractor match', () => {
-  const { best } = pickMatch({ summary: 'Refractor needs calibration' }, books);
+test('sphygmomanometer and blood pressure match', () => {
+  const { best } = pickMatch({ summary: 'Sphygmomanometer readings look wrong' }, books);
   assert.equal(best.playbook.title, DEMO_PLAYBOOKS[1].title);
 });
 

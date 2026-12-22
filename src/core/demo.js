@@ -1,9 +1,9 @@
-// Demo data for "Lumen Eye & Family Clinics", a fictional clinic group with branches in
+// Demo data for "Lumen Family Clinics", a fictional clinic group with branches in
 // Bacolod, Iloilo and Cebu. No real brand names of devices, drugs or companies appear here.
 
 import { recurrenceLabel } from './recurrence.js';
 
-export const DEMO_GROUP = 'Lumen Eye & Family Clinics';
+export const DEMO_GROUP = 'Lumen Family Clinics';
 export const DEMO_LABEL = 'cp-demo';
 export const PLAYBOOK_LABEL = 'clinic-playbook';
 
@@ -40,31 +40,31 @@ export const DEMO_PLAYBOOKS = [
     ],
   },
   {
-    title: 'Autorefractor will not calibrate',
+    title: 'Blood pressure monitor gives readings that look wrong',
     risk: 'low',
-    intro: `${DEMO_GROUP}: steps when the autorefractor fails its start-up calibration or gives readings that do not match the trial lens check.`,
+    intro: `${DEMO_GROUP}: steps when an automatic blood pressure monitor shows an error or gives readings that do not match a manual check.`,
     triggers: [
-      'Calibration error on start-up',
-      'Autorefractor readings drift from the trial lens check',
-      'Chin rest or measuring head does not move smoothly',
-      'Screen freezes at the alignment step',
+      'Monitor shows an error code or will not finish a reading',
+      'Readings are much higher or lower than expected for the patient',
+      'Reading differs from a manual check by more than 10 mmHg',
+      'Cuff does not inflate fully or leaks air',
     ],
     steps: [
-      'Switch the unit off, wait one minute and switch it on again. Do not move the unit while it starts.',
-      'Clean the measuring window and the chin rest with a lint-free cloth and lens cleaner.',
-      'Check that the unit sits level and away from direct sunlight. Move the room lamp if it shines at the window.',
-      'Run calibration with the model eye supplied with the unit. Record the reading.',
-      'If the model eye reads outside the tolerance on the card, switch to manual refraction for all patients and tell the optometrist on duty.',
-      'Put a note on the unit: "Under review, use manual refraction".',
-      'Open a service request with the model eye reading, the error text and a photo of the screen.',
+      'Check the cuff size against the patient\'s arm. A cuff that is too small reads high and one that is too big reads low.',
+      'Check the tube and the cuff for kinks or leaks. Change the batteries or plug the unit in.',
+      'Let the patient sit quietly for five minutes, then repeat the reading on the same arm.',
+      'Take a manual reading with the manual blood pressure set. Record both readings.',
+      'If the two readings differ by more than 10 mmHg, take the monitor out of use and use the manual set for all patients.',
+      'Put a note on the unit: "Under review, use the manual set".',
+      'Open a service request with both readings, the error text and a photo of the screen.',
     ],
     whoToCall: [
-      'Optometrist on duty: confirms manual refraction while the unit is down',
-      'Biomedical technician for the branch: calibration still fails after the model eye check',
+      'Nurse on duty: confirms manual readings while the unit is down',
+      'Biomedical technician for the branch: readings still differ after the cuff and battery checks',
       'Group procurement: loan unit from another branch',
     ],
     notes: [
-      'Run the model eye check at the start of every clinic day.',
+      'Check each monitor against the manual set once a week.',
       'Do not open the casing.',
     ],
   },
@@ -217,8 +217,8 @@ export const DEMO_ISSUES = [
     playbook: AUTOCLAVE,
   },
   {
-    summary: 'Autorefractor will not calibrate in exam room 2',
-    description: 'Calibration error on start-up. Model eye reading is outside the card tolerance.',
+    summary: 'Blood pressure monitor reads high in exam room 2',
+    description: 'Readings on the automatic monitor are about 20 mmHg higher than the manual check. The cuff was changed and the reading is the same.',
     branch: 'Cebu',
     playbook: DEMO_PLAYBOOKS[1].title,
   },
@@ -241,8 +241,8 @@ export const DEMO_ISSUES = [
     playbook: DEMO_PLAYBOOKS[4].title,
   },
   {
-    summary: 'Eye drops out of stock before Friday clinic',
-    description: 'Stock count is zero for the standard dilating drops and the next delivery is not until Monday. Nine patients are booked on Friday.',
+    summary: 'Local anaesthetic out of stock before Friday clinic',
+    description: 'Stock count is zero for the standard local anaesthetic and the next delivery is not until Monday. Nine patients are booked for minor procedures on Friday.',
     branch: 'Cebu',
     playbook: DEMO_PLAYBOOKS[5].title,
   },

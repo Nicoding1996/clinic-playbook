@@ -5,7 +5,7 @@ import { tokenize } from './text.js';
 const SYNONYM_GROUPS = [
   ['sterilizer', 'autoclave', 'sterilization', 'sterilisation', 'sterilize', 'sterilise', 'steam'],
   ['fridge', 'refrigerator', 'freezer', 'coldchain', 'cold'],
-  ['refractor', 'autorefractor', 'refractometer', 'autorefractometer', 'calibrate', 'calibration'],
+  ['pressure', 'sphygmomanometer', 'hypertension'],
   ['outage', 'brownout', 'blackout', 'power', 'electricity', 'generator', 'ups'],
   ['stockout', 'shortage', 'depleted', 'stock', 'supply', 'unavailable'],
   ['complaint', 'complain', 'grievance', 'upset', 'angry', 'dissatisfied'],

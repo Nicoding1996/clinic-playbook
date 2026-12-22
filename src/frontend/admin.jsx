@@ -233,7 +233,7 @@ function Admin() {
         <Stack space="space.200">
           <Heading size="medium">Demo clinic</Heading>
           <Text>
-            Creates six playbook pages for the fictional Lumen Eye and Family Clinics group and about ten tickets across three branches, including
+            Creates six playbook pages for the fictional Lumen Family Clinics group and about ten tickets across three branches, including
             four repeats of one problem and one ticket with invented patient details for the privacy check. Running it again does not create
             duplicates.
           </Text>

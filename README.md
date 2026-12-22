@@ -8,7 +8,7 @@ Built for Codegeist 2026, category Specialized Industries (healthcare), with a R
 
 **Issue panel (Jira and Jira Service Management).** Open any ticket and choose Clinic Playbook.
 
-- Finds the best playbook: a Confluence CQL search for pages labelled `clinic-playbook` in the configured space, then a local ranking on title words and the Triggers section, with a small synonym list (sterilizer and autoclave, fridge and refrigerator, refractor and autorefractor, outage, brownout and blackout). It shows the match score, the words that matched and up to two alternatives.
+- Finds the best playbook: a Confluence CQL search for pages labelled `clinic-playbook` in the configured space, then a local ranking on title words and the Triggers section, with a small synonym list (sterilizer and autoclave, fridge and refrigerator, sphygmomanometer and blood pressure, outage, brownout and blackout). It shows the match score, the words that matched and up to two alternatives.
 - Reads the playbook steps (first ordered list under the Steps heading) and the page's `risk-high`, `risk-medium` or `risk-low` label.
 - Sets a safety level, the higher of the playbook risk and keyword rules: Patient safety, Clinical operations or Facilities.
 - Checks the ticket text for patient identifiers (Philippine mobile numbers, dates of birth, `Pt.` or `patient:` followed by a name, MRN and patient ID patterns) and shows a warning with masked samples and a one-line fix.
@@ -30,7 +30,7 @@ Built for Codegeist 2026, category Specialized Industries (healthcare), with a R
 6. Open "Complaint at front desk about waiting time" to see the privacy warning. The details in it are invented.
 7. Optional, if Rovo is available: open Rovo chat, pick the Clinic Playbook agent and try "The autoclave at Bacolod stopped mid-cycle. What do we do?"
 
-The demo group is fictional ("Lumen Eye & Family Clinics", branches Bacolod, Iloilo, Cebu). No real device, drug or company names are used.
+The demo group is fictional ("Lumen Family Clinics", branches Bacolod, Iloilo, Cebu). No real device, drug or company names are used.
 
 ## Scopes
 
